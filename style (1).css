@@ -1,0 +1,379 @@
+
+/* =================================
+   YONO GAME - PREMIUM GAMING CSS
+   Modern Dark UI | Responsive Design
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #070b14;
+    --card: #111827;
+    --card-light: #172238;
+    --primary: #00ffb3;
+    --secondary: #00c98b;
+    --text: #ffffff;
+    --muted: #a5b4c8;
+    --border: rgba(0, 255, 179, 0.15);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 20% 10%,
+            rgba(0, 255, 179, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(0, 100, 255, 0.08),
+            transparent 35%
+        );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 7%;
+    background: rgba(10, 16, 29, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--primary);
+    text-shadow: 0 0 15px rgba(0, 255, 179, 0.3);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 255, 179, 0.08),
+            rgba(7, 11, 20, 0.2)
+        );
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        var(--primary)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 30px;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color: #06140f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 255, 179, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 179, 0.3);
+}
+
+/* GAME SECTION */
+
+.games {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.games h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: var(--primary);
+}
+
+/* GAME GRID */
+
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* GAME CARD */
+
+.game-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 22px;
+    background: linear-gradient(
+        145deg,
+        var(--card-light),
+        var(--card)
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: all 0.35s ease;
+}
+
+.game-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    transition: 0.5s ease;
+}
+
+.game-card:hover::before {
+    left: 0;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(0, 255, 179, 0.08);
+}
+
+.game-card h3 {
+    font-size: 21px;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+.game-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.game-card .btn {
+    padding: 11px 24px;
+}
+
+/* ABOUT SECTION */
+
+#about {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#about p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #0c1220;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* SELECTION */
+
+::selection {
+    background: var(--primary);
+    color: #06140f;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e3a35;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 60px 20px;
+    }
+
+    .games {
+        padding: 50px 5%;
+    }
+
+    .games h2 {
+        font-size: 28px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 25px 20px;
+    }
+
+    .games h2 {
+        font-size: 25px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
